@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Topic Explainer – Learn Anything, Simply!</title>
+  <meta name="description" content="Understand difficult academic topics in simple language with AI-generated explanations, 5 key bullet points, and interactive quizzes powered by Gemini AI." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2338bdf8'/%3E%3Cstop offset='100%25' stop-color='%237c3aed'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M32 14l4.5 11.5L48 30l-11.5 4.5L32 46l-4.5-11.5L16 30l11.5-4.5z' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Decorative Background Glows -->
+  <div class="bg-orb bg-orb--blue" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb--purple" aria-hidden="true"></div>
+
+  <!-- Navigation Bar -->
+  <header class="navbar" id="top">
+    <div class="container navbar__inner">
+      <a href="#home" class="brand" aria-label="AI Topic Explainer Home">
+        <span class="brand__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3l1.9 4.9L19 9.8l-5.1 1.9L12 16.6l-1.9-4.9L5 9.8l5.1-1.9L12 3z" fill="currentColor" stroke="none"></path>
+            <path d="M18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2z" fill="currentColor" stroke="none" opacity="0.85"></path>
+          </svg>
+        </span>
+        <span class="brand__text">AI Topic Explainer</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#how-it-works" class="nav-link">How It Works</a>
+      </nav>
+
+      <div class="navbar__right">
+        <span class="status-pill" id="apiStatusPill" title="Server AI connection status" aria-live="polite">
+          <span class="status-pill__dot" aria-hidden="true"></span>
+          <span id="apiStatusText">Checking AI...</span>
+        </span>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menuToggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="navLinks"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero & Input Section -->
+    <section class="hero" id="home">
+      <div class="container hero__content">
+        <div class="hero__badge">
+          <span class="hero__badge-dot" aria-hidden="true"></span>
+          Beginner-Friendly Learning &middot; Powered by Gemini AI
+        </div>
+
+        <h1 class="hero__title">
+          AI Topic Explainer &ndash; <span class="gradient-text">Learn Anything, Simply!</span>
+        </h1>
+
+        <p class="hero__subtitle">
+          Stuck on a tricky chapter or concept? Enter any academic topic below and get a simple explanation,
+          five key takeaways, and an interactive quiz generated live just for you.
+        </p>
+
+        <!-- Polite API Setup Banner (only shown if server key is missing) -->
+        <div class="setup-banner hidden" id="setupBanner" role="status">
+          <div class="setup-banner__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="8" x2="12" y2="12"></line>
+              <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+          </div>
+          <div class="setup-banner__text">
+            <strong>Gemini API Key Needed on Server:</strong>
+            Copy <code>.env.example</code> to <code>.env</code> in the project folder and add your
+            <code>GEMINI_API_KEY</code> so live AI explanations can be generated securely on the server side.
+          </div>
+        </div>
+
+        <!-- Topic Input Card -->
+        <div class="input-card">
+          <form id="explainForm" novalidate>
+            <label for="topicInput" class="input-card__label">
+              What topic would you like to understand today?
+            </label>
+
+            <div class="input-row">
+              <div class="input-wrapper" id="inputWrapper">
+                <svg class="input-wrapper__icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input
+                  type="text"
+                  id="topicInput"
+                  name="topic"
+                  class="topic-input"
+                  placeholder="e.g., Photosynthesis, Quantum Entanglement, French Revolution..."
+                  maxlength="200"
+                  autocomplete="off"
+                  aria-describedby="inputError charCount"
+                />
+              </div>
+            </div>
+
+            <div class="input-meta">
+              <p class="input-error" id="inputError" role="alert" aria-live="polite"></p>
+              <span class="char-count" id="charCount">0 / 200</span>
+            </div>
+
+            <div class="action-buttons">
+              <button type="submit" class="btn btn--primary" id="explainBtn">
+                <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2l2.1 5.6L20 9.7l-5.9 2.1L12 17.4l-2.1-5.6L4 9.7l5.9-2.1L12 2z"></path>
+                </svg>
+                <span>Explain with AI</span>
+              </button>
+
+              <button type="button" class="btn btn--secondary" id="clearBtn">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 6h18"></path>
+                  <path d="M8 6V4h8v2"></path>
+                  <path d="M19 6l-1 14H6L5 6"></path>
+                </svg>
+                <span>Clear</span>
+              </button>
+            </div>
+          </form>
+
+          <!-- Example Topics -->
+          <div class="examples">
+            <p class="examples__label">Try an example topic:</p>
+            <div class="examples__grid" id="exampleTopics">
+              <button type="button" class="topic-chip" data-topic="Photosynthesis">Photosynthesis</button>
+              <button type="button" class="topic-chip" data-topic="Quantum Entanglement">Quantum Entanglement</button>
+              <button type="button" class="topic-chip" data-topic="Supply and Demand">Supply and Demand</button>
+              <button type="button" class="topic-chip" data-topic="DNA Replication">DNA Replication</button>
+              <button type="button" class="topic-chip" data-topic="French Revolution">French Revolution</button>
+              <button type="button" class="topic-chip" data-topic="Pythagorean Theorem">Pythagorean Theorem</button>
+              <button type="button" class="topic-chip" data-topic="Machine Learning">Machine Learning</button>
+              <button type="button" class="topic-chip" data-topic="Plate Tectonics">Plate Tectonics</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Loading Animation Section -->
+    <section class="results-zone hidden" id="loadingSection" aria-live="polite" aria-label="Generating explanation">
+      <div class="container">
+        <div class="loading-card">
+          <div class="orbit-loader" aria-hidden="true">
+            <div class="orbit-loader__ring orbit-loader__ring--outer"></div>
+            <div class="orbit-loader__ring orbit-loader__ring--inner"></div>
+            <div class="orbit-loader__core">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+                <path d="M12 2l2 5.5L20 9.5l-6 2L12 17l-2-5.5L4 9.5l6-2L12 2z"></path>
+              </svg>
+            </div>
+          </div>
+          <h2 class="loading-card__title" id="loadingTitle">Thinking about your topic...</h2>
+          <p class="loading-card__subtitle" id="loadingMessage">
+            Gemini AI is breaking down the big ideas into simple language.
+          </p>
+        </div>
+
+        <div class="skeleton-grid" aria-hidden="true">
+          <div class="skeleton-card">
+            <div class="skeleton-line skeleton-line--short"></div>
+            <div class="skeleton-line"></div>
+            <div class="skeleton-line"></div>
+            <div class="skeleton-line skeleton-line--med"></div>
+          </div>
+          <div class="skeleton-card">
+            <div class="skeleton-line skeleton-line--short"></div>
+            <div class="skeleton-line"></div>
+            <div class="skeleton-line skeleton-line--med"></div>
+            <div class="skeleton-line"></div>
+          </div>
+          <div class="skeleton-card">
+            <div class="skeleton-line skeleton-line--short"></div>
+            <div class="skeleton-line"></div>
+            <div class="skeleton-line skeleton-line--med"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Error Display Section -->
+    <section class="results-zone hidden" id="errorSection" role="alert" aria-live="assertive">
+      <div class="container">
+        <div class="error-card">
+          <div class="error-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+              <line x1="12" y1="9" x2="12" y2="13"></line>
+              <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+          </div>
+          <div class="error-card__body">
+            <h2 class="error-card__title" id="errorTitle">Oops, something went wrong</h2>
+            <p class="error-card__message" id="errorMessage"></p>
+            <div class="error-card__actions">
+              <button type="button" class="btn btn--primary btn--sm" id="retryBtn">Try Again</button>
+              <button type="button" class="btn btn--secondary btn--sm" id="dismissErrorBtn">Dismiss</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Generated AI Results Section -->
+    <section class="results-zone hidden" id="resultsSection" aria-label="AI Generated Study Guide">
+      <div class="container">
+        <div class="results-header">
+          <div>
+            <span class="results-header__eyebrow">Study Guide Generated by Gemini AI</span>
+            <h2 class="results-header__topic" id="resultTopicTitle">Topic</h2>
+          </div>
+          <button type="button" class="btn btn--soft btn--sm" id="newTopicBtn">
+            Ask Another Topic
+          </button>
+        </div>
+
+        <!-- Card 1: Simple Explanation -->
+        <article class="result-card result-card--blue" aria-labelledby="explanationHeading">
+          <div class="result-card__head">
+            <div class="result-card__title-group">
+              <span class="card-icon card-icon--blue" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                  <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                </svg>
+              </span>
+              <div>
+                <h3 class="result-card__title" id="explanationHeading">Simple Explanation</h3>
+                <p class="result-card__meta" id="readingMeta">Beginner-friendly overview</p>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn--ghost btn--sm" id="copyExplanationBtn">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span id="copyBtnLabel">Copy</span>
+            </button>
+          </div>
+          <div class="explanation-body" id="explanationBody"></div>
+        </article>
+
+        <!-- Card 2: Five Important Bullet Points -->
+        <article class="result-card result-card--purple" aria-labelledby="keyPointsHeading">
+          <div class="result-card__head">
+            <div class="result-card__title-group">
+              <span class="card-icon card-icon--purple" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="8" y1="6" x2="21" y2="6"></line>
+                  <line x1="8" y1="12" x2="21" y2="12"></line>
+                  <line x1="8" y1="18" x2="21" y2="18"></line>
+                  <circle cx="4" cy="6" r="1.2" fill="currentColor"></circle>
+                  <circle cx="4" cy="12" r="1.2" fill="currentColor"></circle>
+                  <circle cx="4" cy="18" r="1.2" fill="currentColor"></circle>
+                </svg>
+              </span>
+              <div>
+                <h3 class="result-card__title" id="keyPointsHeading">5 Important Key Points</h3>
+                <p class="result-card__meta">The essentials to remember for exams &amp; revision</p>
+              </div>
+            </div>
+          </div>
+          <ul class="key-points-list" id="keyPointsList"></ul>
+        </article>
+
+        <!-- Card 3: Multiple-Choice Quiz -->
+        <article class="result-card result-card--gradient" aria-labelledby="quizHeading">
+          <div class="result-card__head result-card__head--wrap">
+            <div class="result-card__title-group">
+              <span class="card-icon card-icon--gradient" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                  <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                </svg>
+              </span>
+              <div>
+                <h3 class="result-card__title" id="quizHeading">Quick Practice Quiz (3 Questions)</h3>
+                <p class="result-card__meta">Pick an option to check your answer instantly</p>
+              </div>
+            </div>
+
+            <div class="quiz-controls">
+              <span class="score-badge" id="quizScoreBadge" aria-live="polite">Score: 0 / 3</span>
+              <button type="button" class="btn btn--soft btn--sm" id="toggleAnswersBtn">Show All Answers</button>
+              <button type="button" class="btn btn--ghost btn--sm" id="resetQuizBtn">Reset Quiz</button>
+            </div>
+          </div>
+
+          <div class="quiz-grid" id="quizContainer"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="info-section" id="how-it-works">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-eyebrow">Simple 3-Step Flow</span>
+          <h2 class="section-title">How It Works</h2>
+          <p class="section-subtitle">
+            Go from confused to confident in seconds with a study guide built around how beginners actually learn.
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-card__num">01</span>
+            <span class="card-icon card-icon--blue" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20h9"></path>
+                <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z"></path>
+              </svg>
+            </span>
+            <h3 class="step-card__title">Enter Any Topic</h3>
+            <p class="step-card__text">
+              Type a subject from science, math, history, economics, or computer science—or click one of the ready-made example pills.
+            </p>
+          </div>
+
+          <div class="step-card">
+            <span class="step-card__num">02</span>
+            <span class="card-icon card-icon--purple" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2l2.2 5.8L20 10l-5.8 2.2L12 18l-2.2-5.8L4 10l5.8-2.2L12 2z"></path>
+              </svg>
+            </span>
+            <h3 class="step-card__title">Gemini AI Explains It</h3>
+            <p class="step-card__text">
+              Our secure backend sends your topic to the Gemini AI API to generate a jargon-free explanation with a real-life analogy.
+            </p>
+          </div>
+
+          <div class="step-card">
+            <span class="step-card__num">03</span>
+            <span class="card-icon card-icon--gradient" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+              </svg>
+            </span>
+            <h3 class="step-card__title">Review &amp; Quiz Yourself</h3>
+            <p class="step-card__text">
+              Read the 5 key bullet points and take the 3-question quiz with instant feedback and short explanations to lock in what you learned.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="info-section info-section--tinted" id="about">
+      <div class="container about-grid">
+        <div class="about-copy">
+          <span class="section-eyebrow">Built for Students</span>
+          <h2 class="section-title">About AI Topic Explainer</h2>
+          <p class="about-copy__text">
+            Textbooks often pack too much jargon into a single paragraph. <strong>AI Topic Explainer</strong> was designed
+            to be a calm, beginner-friendly study companion that translates hard academic ideas into clear, everyday English.
+          </p>
+          <p class="about-copy__text">
+            Every time you enter a topic, a fresh explanation, five key points, and three multiple-choice questions are
+            generated live by Google's Gemini AI—never recycled from hardcoded sample answers.
+          </p>
+
+          <div class="feature-pills">
+            <div class="feature-pill">
+              <span class="feature-pill__dot feature-pill__dot--blue" aria-hidden="true"></span>
+              Simple, jargon-free language
+            </div>
+            <div class="feature-pill">
+              <span class="feature-pill__dot feature-pill__dot--purple" aria-hidden="true"></span>
+              Active learning with quizzes
+            </div>
+            <div class="feature-pill">
+              <span class="feature-pill__dot feature-pill__dot--indigo" aria-hidden="true"></span>
+              API key kept strictly server-side
+            </div>
+          </div>
+        </div>
+
+        <div class="security-card">
+          <div class="security-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              <path d="M9 12l2 2 4-4"></path>
+            </svg>
+          </div>
+          <h3 class="security-card__title">Safe &amp; Secure Architecture</h3>
+          <p class="security-card__text">
+            Your Gemini API key lives only in your server environment or local <code>.env</code> file. The browser communicates
+            exclusively with <code>/api/explain</code>, so credentials are never exposed in frontend code.
+          </p>
+          <div class="arch-flow" aria-hidden="true">
+            <span class="arch-node">Student Browser</span>
+            <span class="arch-arrow">&rarr;</span>
+            <span class="arch-node arch-node--mid">Local Server</span>
+            <span class="arch-arrow">&rarr;</span>
+            <span class="arch-node arch-node--ai">Gemini AI API</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <strong>AI Topic Explainer</strong>
+        <span>&middot; Learn Anything, Simply!</span>
+      </div>
+      <div class="footer__links">
+        <a href="#home">Home</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#about">About</a>
+      </div>
+      <p class="footer__note">
+        AI-generated explanations are meant as a friendly study aid—always double-check key facts with your course materials.
+      </p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
