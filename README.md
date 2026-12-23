@@ -80,6 +80,17 @@ Copy `.env.example` to `.env` in the project root and set your values:
 - `GET /api/health` — Returns `{ "ok": true, "configured": boolean, "model": string }`.
 - `POST /api/explain` — Accepts `{ "topic": "Photosynthesis" }` and returns `{ "topic", "explanation", "keyPoints": [5], "quiz": [3], "model" }`.
 
+## Deploy Live (Free Public HTTPS Link on Render)
+
+This repository includes `render.yaml` and `Procfile` so you can deploy both the frontend and backend securely in ~1 minute:
+
+1. Sign in at [render.com](https://render.com) with your GitHub account.
+2. Click **New + → Blueprint** (or **Web Service**) and select **`divyan26cse/web-application-skill-lab`**.
+3. When prompted for environment variables, paste your **`GEMINI_API_KEY`** from [Google AI Studio](https://aistudio.google.com/apikey) (`HOST=0.0.0.0` and `GEMINI_MODEL=gemini-flash-latest` are preconfigured).
+4. Click **Apply / Create Web Service** — Render will publish your live HTTPS URL (e.g., `https://ai-topic-explainer-xxxx.onrender.com`).
+
+> **Note:** GitHub Pages alone only hosts static HTML/CSS/JS and cannot run `/api/explain` securely with a hidden server-side API key. Use Render (or another backend host like Railway/Fly.io) for a full working live link.
+
 ## Security Highlights
 
 - `GEMINI_API_KEY` is read strictly server-side and passed via the `x-goog-api-key` HTTP header.

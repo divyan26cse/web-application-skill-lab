@@ -498,14 +498,14 @@ def main() -> None:
             sys.exit(1)
 
     cfg = get_server_config(port_override)
-    host = "127.0.0.1"
+    host = (os.environ.get("HOST") or "127.0.0.1").strip() or "127.0.0.1"
     port = cfg["port"]
     httpd = ThreadingHTTPServer((host, port), TopicExplainerHandler)
 
     print("")
     print("=====================================================")
     print("   AI Topic Explainer Server (Python) is running!")
-    print(f"   Open in browser: http://localhost:{port}")
+    print(f"   Listening on: http://{host}:{port}")
     print(f"   Model: {cfg['model']}")
     if cfg["configured"]:
         print("   API Key: Configured (kept securely server-side)")
